@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+venv/
+.venv/
+env/
+
+.env
+.vscode/
+
+.ipynb_checkpoints/
+.pytest_cache/
+
+chroma_store/
+logs/
+prediction_logs/
