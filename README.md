@@ -30,3 +30,45 @@ Python, Pandas, NumPy, SciPy, Scikit-learn, FastAPI, Transformers, ChromaDB, Doc
 ## Project Status
 
 Initial project setup and development in progress.
+
+
+
+
+
+
+
+## Dataset Documentation
+
+The project uses a synthetic food delivery dataset generated using the provided `data/generate_data.py` script.
+
+### Data Dictionary — orders.csv
+
+| Column Name | Data Type | Description |
+|---|---|---|
+| order_id | String/ID | Unique identifier of an order |
+| customer_id | String/ID | Identifier of the customer |
+| restaurant_id | String/ID | Identifier of the restaurant |
+| order_ts | Datetime | Date and time of order placement |
+| city | Categorical | City where the order was placed |
+| weather | Categorical | Weather conditions during delivery |
+| items | Integer | Number of items ordered |
+| order_value_inr | Float | Total order value in Indian rupees |
+| distance_km | Float | Delivery distance in kilometres |
+| prep_time_min | Float | Food preparation time in minutes |
+| rider_load | Numeric | Delivery rider workload |
+| payment_mode | Categorical | Payment method used by the customer |
+| delivery_time_min | Numeric | Actual delivery time in minutes |
+| cancelled | Binary | Indicates whether the order was cancelled |
+
+### Dataset Files
+
+| File Name | Description |
+|---|---|
+| orders.csv | Raw food delivery order records |
+| restaurants.csv | Restaurant characteristics and ratings |
+| customers.csv | Customer behavioural characteristics |
+| interactions.csv | Customer-restaurant rating interactions |
+| tickets.csv | Customer support complaints and categories |
+| help_center.json | Knowledge base for the customer support assistant |
+| golden_set.json | Evaluation questions for the support assistant |
+| anomaly_truth.csv | Ground truth for injected abnormal orders |
