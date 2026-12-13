@@ -149,3 +149,56 @@ def validate_orders(df):
     assert pd.api.types.is_numeric_dtype(
         df["order_value_inr"]
     ), "Order value is not numeric"
+
+
+
+def flag_outliers(train, test):
+
+    train = train.copy()
+    test = test.copy()
+
+    # Calculate IQR fences using training data only
+    q1 = train["order_value_inr"].quantile(0.25)
+    q3 = train["order_value_inr"].quantile(0.75)
+
+    iqr = q3 - q1
+
+    lower = q1 - 1.5 * iqr
+    upper = q3 + 1.5 * iqr
+
+    # Apply identical fences to both datasets
+    for df in [train, test]:
+
+        df["is_value_outlier"] = (
+            (df["order_value_inr"] < lower) |
+            (df["order_value_inr"] > upper)
+        ).astype(int)
+
+    return train, test
+
+
+def impute_train_test(train, test):
+
+    train = train.copy()
+    test = test.copy()
+
+    # Learn replacement values from training only
+    medians = train[NUMERIC_COLS].median()
+
+    weather_mode = train["weather"].mode().iloc[0]
+
+    # Apply training values to both datasets
+    for df in [train, test]:
+
+        df[NUMERIC_COLS] = (
+            df[NUMERIC_COLS].fillna(medians)
+        )
+
+        df["weather"] = (
+            df["weather"].fillna(weather_mode)
+        )
+
+        assert df.isna().sum().sum() == 0, \
+            "Missing values remain after imputation"
+
+    return train, test
