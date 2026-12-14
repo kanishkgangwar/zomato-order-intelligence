@@ -32,11 +32,6 @@ Python, Pandas, NumPy, SciPy, Scikit-learn, FastAPI, Transformers, ChromaDB, Doc
 Initial project setup and development in progress.
 
 
-
-
-
-
-
 ## Dataset Documentation
 
 The project uses a synthetic food delivery dataset generated using the provided `data/generate_data.py` script.
@@ -72,3 +67,44 @@ The project uses a synthetic food delivery dataset generated using the provided 
 | help_center.json | Knowledge base for the customer support assistant |
 | golden_set.json | Evaluation questions for the support assistant |
 | anomaly_truth.csv | Ground truth for injected abnormal orders |
+
+
+
+
+
+## Part A — Data Foundation and Statistical Audit
+
+Part A implements data cleaning, validation, stratified train-test splitting, training-only outlier flagging and missing-value imputation.
+
+The statistical audit includes Pandas dataset merging and aggregation, NumPy-based verification, skewness analysis, Pearson correlation, data-quality assessment, hypothesis testing and confidence interval estimation.
+
+### Reproduction Commands (Windows CMD)
+
+Run the following commands from the project root:
+
+```cmd
+set PYTHONPATH=.
+python data/generate_data.py
+python scripts/partA_clean_and_audit.py
+python scripts/partA_statistical_audit.py
+```
+
+### Generated Outputs
+
+| File | Description |
+|---|---|
+| data/train.csv | Non-imputed training dataset |
+| data/test.csv | Non-imputed test dataset |
+| data/train_imputed.csv | Imputed training dataset |
+| data/test_imputed.csv | Imputed test dataset |
+| reports/partA_data_audit.md | Complete data-cleaning and statistical audit report |
+
+### Implementation Modules
+
+| Module | Purpose |
+|---|---|
+| src/cleaning.py | Data cleaning, validation, outlier flagging and imputation |
+| src/analysis.py | Pandas aggregation, NumPy verification and exploratory analysis |
+| src/statistical_tests.py | Hypothesis testing and confidence interval estimation |
+
+All preprocessing parameters are learned exclusively from the training dataset to prevent data leakage. The test dataset is reserved for subsequent model evaluation.
