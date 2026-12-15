@@ -108,3 +108,34 @@ python scripts/partA_statistical_audit.py
 | src/statistical_tests.py | Hypothesis testing and confidence interval estimation |
 
 All preprocessing parameters are learned exclusively from the training dataset to prevent data leakage. The test dataset is reserved for subsequent model evaluation.
+
+
+## Part B — Stage 1: Delivery-Time Prediction
+
+The ETA prediction system uses a shared feature engineering and preprocessing pipeline to estimate delivery time in minutes.
+
+Seven regression model families were evaluated: Linear Regression, KNN, Ridge, Lasso, ElasticNet, Random Forest and XGBoost.
+
+Model selection uses five-fold cross-validation with random seed 42. The held-out test dataset is reserved for final evaluation.
+
+### Reproduction Commands
+
+Run from the repository root using Windows CMD:
+
+```cmd
+set PYTHONPATH=.
+python scripts/partB_eta.py
+python scripts/partB_eta_final.py
+```
+
+### Generated Outputs
+
+| File | Description |
+|---|---|
+| src/features.py | Shared feature engineering and preprocessing |
+| src/eta_model.py | Regression evaluation utilities |
+| experiments/experiment_log.csv | Model configurations and evaluation metrics |
+| reports/partB_eta_model.md | Complete ETA model evaluation report |
+| models/eta_pipeline.joblib | Final trained ETA prediction pipeline |
+
+The final pipeline includes feature engineering, imputation, scaling, categorical encoding and the selected regression estimator. The saved model is verified by reloading it and comparing predictions.
