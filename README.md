@@ -139,3 +139,45 @@ python scripts/partB_eta_final.py
 | models/eta_pipeline.joblib | Final trained ETA prediction pipeline |
 
 The final pipeline includes feature engineering, imputation, scaling, categorical encoding and the selected regression estimator. The saved model is verified by reloading it and comparing predictions.
+
+
+## Part B — Stage 2: Cancellation-Risk Classification
+
+The cancellation-risk system identifies orders that are likely to be cancelled using binary classification.
+
+Five classification approaches are evaluated:
+
+- Default Logistic Regression
+- Class-weighted Logistic Regression
+- Logistic Regression with SMOTE
+- Class-weighted Random Forest
+- Weighted XGBoost
+
+Model selection uses stratified five-fold cross-validation with average precision as the primary metric.
+
+The classification threshold is optimised using out-of-fold training probabilities and business costs of INR 120 per false negative and INR 15 per false positive.
+
+SHAP is used to explain global feature importance and individual XGBoost risk predictions. SHAP additivity is verified numerically against raw model outputs.
+
+### Reproduction Commands
+
+Run from the repository root using Windows CMD:
+
+```cmd
+set PYTHONPATH=.
+python scripts/partB_cancel.py
+python scripts/partB_cancel_final.py
+```
+
+### Generated Outputs
+
+| File | Description |
+|---|---|
+| src/cancel_model.py | Classification and evaluation utilities |
+| scripts/partB_cancel.py | Classifier comparison and decision tree analysis |
+| scripts/partB_cancel_final.py | Threshold optimisation and SHAP |
+| reports/partB_cancel_risk.md | Cancellation-risk evaluation report |
+| models/cancel_pipeline.joblib | Final classification pipeline |
+| models/cancel_threshold.json | Optimised decision threshold |
+
+The final classification pipeline and threshold are verified by reloading the saved artifacts and comparing predictions.

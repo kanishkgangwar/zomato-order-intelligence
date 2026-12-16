@@ -1,0 +1,9 @@
+{
+    "threshold": 0.59,
+    "model": "XGBoost Weighted",
+    "false_negative_cost_inr": 120,
+    "false_positive_cost_inr": 15,
+    "selection_method": "Stratified five-fold training OOF",
+    "random_state": 42,
+    "oof_cost_per_1000": 5701.818561872909
+}
