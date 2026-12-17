@@ -181,3 +181,32 @@ python scripts/partB_cancel_final.py
 | models/cancel_threshold.json | Optimised decision threshold |
 
 The final classification pipeline and threshold are verified by reloading the saved artifacts and comparing predictions.
+
+
+## Part B — Stage 3: Neural Network Challenger
+
+A PyTorch multilayer perceptron was implemented with two hidden layers of 64 and 32 neurons, batch normalisation, weighted binary cross-entropy, Adam optimisation, learning-rate scheduling and early stopping.
+
+The neural network uses the fitted Stage 2 preprocessing and is compared against the selected cancellation-risk classifier using PR-AUC, precision, recall and operating cost.
+
+### Part C — Customer Intelligence
+
+Part C implements K-Means customer segmentation, Dunn index evaluation, principal component analysis, anomaly detection using three methods, and item-based collaborative filtering for restaurant recommendations.
+
+### Reproduction Commands
+
+```cmd
+set PYTHONPATH=.
+python scripts/partB_neural.py
+python scripts/partC_customer_intelligence.py
+```
+
+### Generated Outputs
+
+| File | Description |
+|---|---|
+| models/cancel_mlp.pt | Best neural-network weights |
+| reports/partB_neural_challenger.md | Neural-network training and evaluation |
+| reports/partC_customer_intelligence.md | Customer segmentation, PCA, anomaly detection and recommender evaluation |
+
+PyTorch is installed using the CPU build. All experiments use synthetic data and fixed random seeds for reproducibility.
