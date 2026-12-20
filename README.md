@@ -210,3 +210,25 @@ python scripts/partC_customer_intelligence.py
 | reports/partC_customer_intelligence.md | Customer segmentation, PCA, anomaly detection and recommender evaluation |
 
 PyTorch is installed using the CPU build. All experiments use synthetic data and fixed random seeds for reproducibility.
+
+<!-- PARTD-START -->
+## Part D — Support assistant
+
+Run from the project root in CMD after dataset generation. Keep these settings for the API.
+Language model and judge — Qwen/Qwen2.5-0.5B-Instruct
+Embedding — sentence-transformers/all-MiniLM-L6-v2
+Reranking — cross-encoder/ms-marco-MiniLM-L-6-v2
+Selected reranked with dense cutoff 0.25.
+
+    set PYTHONPATH=.
+    set PARTD_STUB=0
+    set PARTD_TFIDF=0
+    set PARTD_SKIP_RERANK=0
+    python scripts/partD_triage.py
+    python scripts/partD_build_index.py
+    python scripts/partD_evaluate.py
+    python scripts/partD_grade.py
+
+Triage prints accuracy and invalid rates. Indexing prints 18 records and refund matches. Evaluation prints ranks, gate results and progress through 16 questions. Grading prints the mean absolute difference and share within one point for eight human ratings. If generated answers change, archive the previous grading sheet outside the project and regrade.
+Use app.rag.answer(question) for the API. The persisted Chroma store is rebuilt locally.
+<!-- PARTD-END -->

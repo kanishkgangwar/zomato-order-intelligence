@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "question": "I never received the paneer roll I paid for, can I get compensated?",
+      "reference": "Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+      "answer": "If you have not received the paneer roll you paid for, you may be eligible for compensation under ZPOL-RP-09, which states that restaurant partners receive payment out every Tuesday for orders completed in the previous week.",
+      "human_accuracy": ""
+    },
+    {
+      "number": 2,
+      "question": "How long until my cancelled order's money comes back?",
+      "reference": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+      "answer": "Within 5 to 7 working days.",
+      "human_accuracy": ""
+    },
+    {
+      "number": 3,
+      "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+      "reference": "An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+      "answer": "If you cancel an order that has already started preparing, you will receive a refund of at most 50% of the food value.",
+      "human_accuracy": ""
+    },
+    {
+      "number": 4,
+      "question": "My food came 40 minutes later than promised, do I get anything?",
+      "reference": "If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.",
+      "answer": "If your food was delivered 40 minutes after the promised time, you would receive a delay credit of INR 75 from ZPOL-DL-01.",
+      "human_accuracy": ""
+    },
+    {
+      "number": 5,
+      "question": "The delivery partner is not picking up calls",
+      "reference": "If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+      "answer": "The delivery partner is not picking up calls due to the availability restrictions stated in ZPOL-PY-02.",
+      "human_accuracy": ""
+    },
+    {
+      "number": 6,
+      "question": "UPI debited my bank but there is no order in the app",
+      "reference": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+      "answer": "The UPI transaction was successfully processed, and there is no pending order in the app.",
+      "human_accuracy": ""
+    },
+    {
+      "number": 7,
+      "question": "Can I pay cash for a 4,500 rupee party order?",
+      "reference": "Cash on delivery is not available for orders above INR 3,000.",
+      "answer": "Yes, you can pay cash for a 4,500 rupee party order.",
+      "human_accuracy": ""
+    },
+    {
+      "number": 8,
+      "question": "I want all my personal data erased",
+      "reference": "An account deletion request is completed within 30 days; only invoices required by law are retained.",
+      "answer": "Your personal data has been deleted according to ZPOL-AC-01, which states that an account deletion request was completed within 30 days, and no invoices were required by law. Additionally, your personal data has also been erased under ZPOL-RF-01, where refunds for wrong or missing items are approved within 24 hours after reporting issues through the app. Lastly, your personal data has been erased under ZPOL-PY-01, where when money is deb",
+      "human_accuracy": ""
+    }
+  ],
+  "judge": [
+    3,
+    4,
+    1,
+    1,
+    4,
+    1,
+    1,
+    1
+  ]
+}
