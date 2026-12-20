@@ -232,3 +232,26 @@ Selected reranked with dense cutoff 0.25.
 Triage prints accuracy and invalid rates. Indexing prints 18 records and refund matches. Evaluation prints ranks, gate results and progress through 16 questions. Grading prints the mean absolute difference and share within one point for eight human ratings. If generated answers change, archive the previous grading sheet outside the project and regrade.
 Use app.rag.answer(question) for the API. The persisted Chroma store is rebuilt locally.
 <!-- PARTD-END -->
+
+<!-- PART E SERVING START -->
+## Part E — Serving and MLOps
+
+From the repository root, using the same Python 3.11 or 3.12 environment used to train the models:
+
+```cmd
+set PYTHONPATH=.
+python -m pip install -r requirements.txt
+python scripts/partE_verify.py api
+python scripts/partE_docker_check.py
+python scripts/partE_verify.py gates
+python scripts/partE_verify.py monitor
+python scripts/partE_drift_report.py
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+API checks compare offline and online predictions for five orders and test request validation and injection refusal. Docker/local verification prints the health response. Gate verification prints real passing/failing decisions and exit codes. Monitoring prints percentiles for 200 predictions and anonymised sample events. Drift reporting prints the original and shifted tables. The final command starts the service; open /docs locally for interactive API testing.
+
+Serving uses the fitted training pipelines, including stored frequency counts, and the saved cancellation threshold. The Part D backend configuration is read at startup. Rebuild the Chroma index if absent. Packaging uses Docker with a slim Python base and CPU PyTorch support. Prediction logs omit request bodies and identifiers.
+
+`app/main.py` contains the service, `src/serving.py` shares artefact loading, and `mlops/` contains the data gates, logging and drift calculations. Actual verification results are in docs/verification_log.md.
+<!-- PART E SERVING END -->
