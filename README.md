@@ -255,3 +255,68 @@ Serving uses the fitted training pipelines, including stored frequency counts, a
 
 `app/main.py` contains the service, `src/serving.py` shares artefact loading, and `mlops/` contains the data gates, logging and drift calculations. Actual verification results are in docs/verification_log.md.
 <!-- PART E SERVING END -->
+
+<!-- FINAL RUNBOOK START -->
+## Final reproduction guide (Parts A–E)
+
+This fictional, synthetic food-delivery intelligence project estimates ETA, predicts cancellation risk, compares a neural challenger, segments customers, detects abnormal baskets, recommends restaurants and answers policy questions using guarded retrieval. The API serves the saved Part B pipelines and Part D support assistant. `data/` holds generator outputs and the common split; `src/` holds reusable modelling code; `scripts/` runs all stages; `experiments/` records runs; `models/` contains fitted artifacts; `reports/` and `docs/` hold evidence; `app/`, `prompts/`, `guardrails/` and `mlops/` implement serving/support; `tests/` verifies behaviour. Chroma and runtime logs are rebuilt, not committed.
+
+### Environment (Windows CMD, repository root)
+
+Use Python 3.11 or 3.12 matching the training environment and the pinned requirements. Create a virtual environment in a clean clone before running the commands; do not overwrite the existing training environment. Run:
+
+```cmd
+python -m venv venv
+venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+python -m pip check
+set PYTHONPATH=.
+set PARTD_STUB=0
+set PARTD_TFIDF=0
+set PARTD_SKIP_RERANK=0
+```
+
+On Bash, activate with `source venv/bin/activate` and use `export` rather than `set`. Free-path settings from the committed Part D configuration: language model/judge = local Qwen model; embedding = sentence-transformers/all-MiniLM-L6-v2; reranking = local cross-encoder; packaging = local Uvicorn fallback, see verification log. Explain any fallback reason in the relevant README section and verification log. No API credentials are required by the intended path.
+
+### Full reproduction (run from top to bottom)
+
+Run in a fresh clone, not over the submitted artifacts. Stop on unexpected failures. Training and model downloads can take time. Before grading after Part D evaluation, compare the regenerated eight answers against the committed rating sheet from the original clone; transfer ratings only when answers are identical, otherwise rate the new answers yourself. Recomputed models can differ by package/platform; never change the held-out split to improve a metric.
+
+| Command | Key result printed or written |
+|---|---|
+| `python data/generate_data.py` | Writes the eight deterministic synthetic files. |
+| `python scripts/partA_clean_and_audit.py` | Cleans 11960 orders, creates stratified 80/20 train-test splits, flags outliers and imputes missing values. |
+| `python scripts/partA_statistical_audit.py` | Reports Pandas and NumPy analysis, skewness, correlations, hypothesis tests and confidence intervals. |
+| `python scripts/partB_eta.py` | Performs feature engineering, baseline regression, linear and regularised regression, KNN and cross-validation. |
+| `python scripts/partB_eta_final.py` | Performs Random Forest and XGBoost tuning, evaluates RMSE, MAE and R2, analyses residuals and saves the final ETA pipeline. |
+| `python scripts/partB_cancel.py` | Evaluates cancellation classifiers, audits data leakage, handles class imbalance and compares cross-validation metrics. |
+| `python scripts/partB_cancel_final.py` | Optimises the cancellation threshold using business costs, evaluates SHAP explanations and saves the final cancellation pipeline. |
+| `python scripts/partB_neural.py` | Trains the PyTorch neural-network challenger using weighted binary cross-entropy, Adam, learning-rate scheduling and early stopping, saves the best weights and compares PR-AUC, precision, recall and business cost against the cancellation classifier. |
+| `python scripts/partC_customer_intelligence.py` | Performs K-Means customer segmentation, PCA, anomaly detection using Z-score, IQR and Isolation Forest, and evaluates the item-based restaurant recommendation system. |
+| `python scripts/partD_triage.py` | Zero/few-shot accuracy, F1 and invalid outputs. |
+| `python scripts/partD_build_index.py` | Indexed policy count and metadata-filtered matches. |
+| `python scripts/partD_evaluate.py` | Retriever ranks, threshold sweep, guardrails and judge scores. |
+| `python tests/partD_checks.py` | Support assistant assertion checks. |
+| `python scripts/partD_grade.py` | Actual mean absolute difference and share within one point. |
+| `python scripts/partD_document.py` | Updates the Part D README section. |
+| `python scripts/partE_verify.py api` | API/offline parity, 422, injection refusal and real exit code. |
+| `python scripts/partE_docker_check.py --local` | Actual health response and packaging verification. |
+| `python scripts/partE_verify.py gates` | Original PASS and intentionally failed gate exit 1. |
+| `python scripts/partE_verify.py monitor` | 200 requests, P50/P95/P99 and 20 sample events. |
+| `python scripts/partE_drift_report.py` | KS/PSI tables and shift assertions. |
+| `python scripts/partE_document.py --local` | Updates the Part E serving section. |
+| `python scripts/partE_responsible.py` | City fairness, privacy inventory, model cards and oversight bands. |
+| `python scripts/partE_finalize.py --audit` | Checks required paths and real Git history. |
+
+Use the original committed reports and `docs/verification_log.md` for actual results. The final audit is a file/history check, not an independent proof of every rubric item. In the case of a model gate failure, retain the actual failure and investigate.
+
+### Serve the committed models without retraining
+
+After installing dependencies and rebuilding the index with `python scripts/partD_build_index.py`, run:
+
+```cmd
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open `/docs` in the browser on the local port 8000, test GET `/health`, then submit valid ETA, cancellation and support requests. `tests/api_checks.py` verifies the saved pipeline predictions before any retraining. Prediction logs and Chroma files are excluded from version control. Only the public repository main branch is submitted; no separate deployment link is needed.
+<!-- FINAL RUNBOOK END -->
