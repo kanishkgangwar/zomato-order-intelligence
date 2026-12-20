@@ -1,0 +1,14 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+venv
+.venv
+env
+.env
+.env.*
+chroma_store
+logs
+*.zip
+.pytest_cache
+.vscode
